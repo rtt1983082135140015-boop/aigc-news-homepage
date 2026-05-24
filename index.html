@@ -21,6 +21,12 @@
       --gradient: linear-gradient(135deg, #7c6cff 0%, #3dd6c6 50%, #f59e42 100%);
       --radius: 14px;
       --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      --cat-大模型: #7c6cff;
+      --cat-AI工具: #3dd6c6;
+      --cat-行业动态: #f59e42;
+      --cat-学术研究: #6366f1;
+      --cat-开源项目: #34d399;
+      --cat-商业应用: #f472b6;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -176,12 +182,56 @@
       gap: 0.75rem;
     }
 
+    /* Category filter bar */
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .category-filters button {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .category-filters button:hover:not(.active) {
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+
+    .category-filters button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .news-card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.1rem 1.25rem;
       transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .news-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-gradient, var(--surface-2));
     }
 
     .news-card:hover {
@@ -223,6 +273,17 @@
       color: var(--accent);
       font-weight: 500;
     }
+
+    .news-meta .category-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--card-color, var(--muted)) 18%, transparent);
+      color: var(--card-color, var(--muted));
+    }
+
+    .news-card[hidden] { display: none; }
 
     .about {
       background: var(--surface);
@@ -299,6 +360,7 @@
 
     <section id="news">
       <h2>AIGC 资讯 <span class="count" id="news-count"></span></h2>
+      <div class="category-filters" id="category-filters"></div>
       <div id="news-list" class="card-grid">
         <div class="state">正在加载资讯…</div>
       </div>
@@ -341,6 +403,71 @@
       }
     }
 
+    const CAT_COLORS = {
+      "大模型": "#7c6cff",
+      "AI工具": "#3dd6c6",
+      "行业动态": "#f59e42",
+      "学术研究": "#6366f1",
+      "开源项目": "#34d399",
+      "商业应用": "#f472b6",
+    };
+
+    let activeCategory = "全部";
+
+    function renderCard(item) {
+      const cat = item.category || "未分类";
+      const color = CAT_COLORS[cat] || "#8b92a8";
+      const cn = item.summaryCn;
+      const en = item.summary;
+      const summaryText = cn || en || "";
+      return `
+        <article class="news-card" data-category="${escapeAttr(cat)}"
+                 style="--card-gradient: linear-gradient(135deg, ${color}, ${color}88); --card-color: ${color}">
+          <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer">
+            <h3>${escapeHtml(item.title)}</h3>
+            ${summaryText ? `<p>${escapeHtml(summaryText)}</p>` : ""}
+            <div class="news-meta">
+              <span class="category-tag">${escapeHtml(cat)}</span>
+              <span class="source">${escapeHtml(item.source || "未知来源")}</span>
+              <time datetime="${escapeAttr(item.published || "")}">${formatDate(item.published)}</time>
+            </div>
+          </a>
+        </article>`;
+    }
+
+    function renderFilters(items) {
+      const cats = [...new Set(items.map(i => i.category).filter(Boolean))];
+      if (cats.length <= 1) { document.getElementById("category-filters").innerHTML = ""; return; }
+      const filterEl = document.getElementById("category-filters");
+      const buttons = ["全部", ...cats].map(cat => {
+        const active = cat === activeCategory ? " active" : "";
+        return `<button class="filter-btn${active}" data-cat="${escapeAttr(cat)}">${escapeHtml(cat)}</button>`;
+      }).join("");
+      filterEl.innerHTML = buttons;
+      filterEl.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          filterEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyFilter();
+        });
+      });
+    }
+
+    function applyFilter() {
+      const cards = listEl.querySelectorAll(".news-card");
+      let visible = 0;
+      cards.forEach(card => {
+        if (activeCategory === "全部" || card.dataset.category === activeCategory) {
+          card.hidden = false;
+          visible++;
+        } else {
+          card.hidden = true;
+        }
+      });
+      countEl.textContent = visible ? `${visible} 条` : "";
+    }
+
     function renderNews(data) {
       const items = data.items || [];
       updatedEl.textContent = formatDate(data.updatedAt);
@@ -348,29 +475,13 @@
 
       if (!items.length) {
         listEl.innerHTML = '<div class="state">暂无资讯。请运行 scripts/update-aigc-news.ps1 拉取 RSS。</div>';
+        document.getElementById("category-filters").innerHTML = "";
         return;
       }
 
-      listEl.innerHTML = items
-        .map(
-          (item) => {
-            const cn = item.summaryCn;
-            const en = item.summary;
-            const summaryText = cn || en || "";
-            return `
-        <article class="news-card">
-          <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer">
-            <h3>${escapeHtml(item.title)}</h3>
-            ${summaryText ? `<p>${escapeHtml(summaryText)}</p>` : ""}
-            <div class="news-meta">
-              <span class="source">${escapeHtml(item.source || "未知来源")}</span>
-              <time datetime="${escapeAttr(item.published || "")}">${formatDate(item.published)}</time>
-            </div>
-          </a>
-        </article>`;
-          }
-        )
-        .join("");
+      listEl.innerHTML = items.map(renderCard).join("");
+      renderFilters(items);
+      activeCategory = "全部";
     }
 
     function escapeHtml(s) {

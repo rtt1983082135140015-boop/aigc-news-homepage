@@ -8,6 +8,64 @@ $outFile = Join-Path $root "data\news.json"
 $maxPerFeed = 8
 $maxTotal = 24
 
+# Category auto-classification: ordered rules (first match wins)
+$categoryRules = @(
+    @{
+        Category = "大模型"
+        Patterns = @(
+            "\bgpt\b", "\bclaude\b", "\bgemini\b", "\bllama\b", "\bmistral\b",
+            "\bqwen\b", "\bdeepseek\b", "\bllm\b", "transformer",
+            "diffusion model", "language model", "foundation model",
+            "大模型", "语言模型", "多模态", "文生图", "文生视频", "基座模型",
+            "\bnemotron\b", "\bolmo\b", "\bcodex\b"
+        )
+    },
+    @{
+        Category = "AI工具"
+        Patterns = @(
+            "\bcopilot\b", "\bcursor\b", "\bplugin\b", "\bframework\b",
+            "\bapi\b", "\bsdk\b", "code review", "code generation",
+            "coding agent", "\bpaddleocr\b", "\breranker\b",
+            "工具", "插件", "平台", "框架", "编程助手", "代码生成", "代码审查"
+        )
+    },
+    @{
+        Category = "行业动态"
+        Patterns = @(
+            "\bpolicy\b", "\bregulation\b", "\bgovernment\b", "\bethics\b",
+            "\bsafety\b", "\bprivacy\b", "\bpartnership\b", "\bfunding\b",
+            "\bipo\b", "\bacquisition\b", "\binvestment\b",
+            "监管", "政策", "法规", "融资", "投资", "上市", "合作", "落地", "发布"
+        )
+    },
+    @{
+        Category = "学术研究"
+        Patterns = @(
+            "\bresearch\b", "\bpaper\b", "\bbenchmark\b", "\bnovel\b",
+            "\barchitecture\b", "\btechnique\b", "\baccuracy\b",
+            "\bconjecture\b", "\bmathematics\b", "chemical compound",
+            "研究", "论文", "实验", "算法", "架构", "方法", "数据集"
+        )
+    },
+    @{
+        Category = "开源项目"
+        Patterns = @(
+            "open.source", "\bgithub\b", "\brepository\b", "\brelease\b",
+            "model release", "model family", "community",
+            "开源", "社区", "仓库", "贡献"
+        )
+    },
+    @{
+        Category = "商业应用"
+        Patterns = @(
+            "\bbusiness\b", "\benterprise\b", "\brevenue\b", "\bmarket\b",
+            "\bcustomer\b", "\bproduct\b", "\bworkflow\b",
+            "\bhealthcare\b", "\beducation\b", "\bprocurement\b",
+            "商业", "企业", "收入", "市场", "客户", "产品", "服务"
+        )
+    }
+)
+
 $feeds = @(
     @{ Name = "Hugging Face Blog"; Url = "https://huggingface.co/blog/feed.xml" },
     @{ Name = "OpenAI Blog"; Url = "https://openai.com/news/rss.xml" },
@@ -32,6 +90,28 @@ function Strip-Html {
     $text = $text -replace '&amp;', '&' -replace '&lt;', '<' -replace '&gt;', '>' -replace '&quot;', '"' -replace '&#039;', "'" -replace '&nbsp;', ' '
     $text = $text -replace '\s+', ' ' -replace '^\s+', '' -replace '\s+$', ''
     return $text
+}
+
+function Get-Category {
+    param([string]$Title, [string]$Summary, [string]$Source)
+    $text = "$Title $Summary".ToLowerInvariant()
+
+    foreach ($rule in $categoryRules) {
+        $cat = $rule.Category
+        foreach ($p in $rule.Patterns) {
+            if ($text -match $p) { return $cat }
+        }
+    }
+
+    # Phase 2: source-based fallback
+    switch ($Source) {
+        "Hugging Face Blog" { return "开源项目" }
+        "OpenAI Blog"       { return "大模型" }
+        "MIT News — AI"     { return "学术研究" }
+        "arXiv cs.AI"       { return "学术研究" }
+        "TechCrunch AI"     { return "行业动态" }
+        default             { return "行业动态" }
+    }
 }
 
 function Get-RssItems {
@@ -91,6 +171,7 @@ function Get-RssItems {
         $item | Add-Member -NotePropertyName "link" -NotePropertyValue $link
         $item | Add-Member -NotePropertyName "source" -NotePropertyValue $SourceName
         $item | Add-Member -NotePropertyName "published" -NotePropertyValue $iso
+        $item | Add-Member -NotePropertyName "category" -NotePropertyValue (Get-Category -Title $title -Summary $summary -Source $SourceName)
         $items += $item
     }
     return @($items)
@@ -118,7 +199,7 @@ $payload = @{
 $dir = Split-Path $outFile -Parent
 if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
 
-$json = $payload | ConvertTo-Json -Depth 5
+$json = $payload | ConvertTo-Json -Depth 6
 [System.IO.File]::WriteAllText($outFile, $json, [System.Text.UTF8Encoding]::new($false))
 
 # call Python translator

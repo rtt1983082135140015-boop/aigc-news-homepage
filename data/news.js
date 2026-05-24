@@ -1,5 +1,5 @@
 window.__AIGC_NEWS__ = {
-  "updatedAt": "2026-05-24T11:49:35.2305190Z",
+  "updatedAt": "2026-05-24T13:01:30.1884747Z",
   "items": [
     {
       "title": "Ferrari is using IBM’s AI to create F1 superfans",
@@ -7,7 +7,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "IBM 和法拉利车队 HP 向 TechCrunch 介绍了他们如何重新定义车迷体验。",
       "link": "https://techcrunch.com/2026/05/23/ferrari-is-using-ai-to-create-f1-superfans/",
       "source": "TechCrunch AI",
-      "published": "2026-05-23T15:08:00.0000000Z"
+      "published": "2026-05-23T15:08:00.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "Elon Musk has given up on solar power (on Earth)",
@@ -15,7 +16,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "Elon Muks 的 xAI 全力投入天然气，而 SpaceX 则痴迷于轨道数据中心。他承诺的“太阳能电力经济”怎么了？",
       "link": "https://techcrunch.com/2026/05/23/elon-musk-has-given-up-on-solar-power-on-earth/",
       "source": "TechCrunch AI",
-      "published": "2026-05-23T13:00:00.0000000Z"
+      "published": "2026-05-23T13:00:00.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "Towards Speed-of-Light Text Generation with Nemotron-Labs Diffusion Language Models",
@@ -23,7 +25,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "使用 Nemotron-Labs 扩散语言模型实现光速文本生成",
       "link": "https://huggingface.co/blog/nvidia/nemotron-labs-diffusion",
       "source": "Hugging Face Blog",
-      "published": "2026-05-23T00:02:03.0000000Z"
+      "published": "2026-05-23T00:02:03.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "AI is being used to resurrect the voices of dead pilots",
@@ -31,7 +34,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "人们在驾驶舱记录的频谱图图像上使用人工智能来重建它们，迫使 NTSB 暂时阻止对其记录系统的访问。",
       "link": "https://techcrunch.com/2026/05/22/ai-is-being-used-to-resurrect-the-voices-of-dead-pilots/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T23:03:33.0000000Z"
+      "published": "2026-05-22T23:03:33.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "Google goes for the glitter with disco-ball icons: ‘Are y’all sure you still want this?’",
@@ -39,7 +43,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "谷歌表示，你现在可以将整个 Pixel 主屏幕迪斯科球化。",
       "link": "https://techcrunch.com/2026/05/22/google-goes-for-the-glitter-with-disco-ball-icons-are-yall-sure-you-still-want-this/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T21:02:36.0000000Z"
+      "published": "2026-05-22T21:02:36.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "How VCs and founders use inflated ‘ARR’ to crown AI startups",
@@ -47,7 +52,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "一些人工智能初创公司在公开谈论进展时正在扩展传统的收入指标。他们的投资者也充分意识到这一点。",
       "link": "https://techcrunch.com/2026/05/22/how-vcs-and-founders-use-inflated-arr-to-kingmake-ai-startups/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T20:40:48.0000000Z"
+      "published": "2026-05-22T20:40:48.0000000Z",
+      "category": "商业应用"
     },
     {
       "title": "Elon Musk can’t hear you over the sound of his $1.75 trillion IPO",
@@ -55,7 +61,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "SpaceX S-1 终于来了，它讲述的故事比火箭更进一步。该文件仅列出了 36 页的风险因素，其中的数字与雄心相符：“总规模达 28 万亿美元”的潜在市场、与“建立”火星殖民地相关的薪酬方案，以及使其成为美国最大 IPO 的估值目标。",
       "link": "https://techcrunch.com/podcast/elon-musk-cant-hear-you-over-the-sound-of-his-1-75-trillion-ipo/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T18:17:07.0000000Z"
+      "published": "2026-05-22T18:17:07.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "You can no longer Google the word ‘disregard’",
@@ -63,7 +70,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "谷歌搜索的人工智能更新后，“忽视”这个词现在有效地打破了搜索界面。",
       "link": "https://techcrunch.com/2026/05/22/you-can-no-longer-google-the-word-disregard/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T16:16:48.0000000Z"
+      "published": "2026-05-22T16:16:48.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "We tried Google’s AI glasses and they’re almost there",
@@ -71,7 +79,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "谷歌演示了 Android XR 眼镜原型，该眼镜将由 Gemini 驱动的翻译、导航和其他信息直接覆盖到您的视野中。",
       "link": "https://techcrunch.com/2026/05/22/we-tried-googles-ai-glasses-and-theyre-almost-there/",
       "source": "TechCrunch AI",
-      "published": "2026-05-22T15:37:15.0000000Z"
+      "published": "2026-05-22T15:37:15.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "Specialization Beats Scale: A Strategic Variable Most AI Procurement Decisions Overlook",
@@ -79,7 +88,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "专业化战胜规模：大多数人工智能采购决策忽视的战略变量",
       "link": "https://huggingface.co/blog/Dharma-AI/specialization-beats-scale",
       "source": "Hugging Face Blog",
-      "published": "2026-05-22T15:25:59.0000000Z"
+      "published": "2026-05-22T15:25:59.0000000Z",
+      "category": "商业应用"
     },
     {
       "title": "OpenAI named a Leader in enterprise coding agents by Gartner",
@@ -87,7 +97,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OpenAI 在 2026 年 Gartner 企业 AI 编码代理魔力象限中被评为领导者，Codex 因创新和企业规模部署而获得认可。",
       "link": "https://openai.com/index/gartner-2026-agentic-coding-leader",
       "source": "OpenAI Blog",
-      "published": "2026-05-22T00:00:00.0000000Z"
+      "published": "2026-05-22T00:00:00.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "How Virgin Atlantic ships faster with Codex",
@@ -95,7 +106,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "维珍航空如何使用 Codex 在固定的假日旅行截止日期内发布其改进的移动应用程序，实现接近全部单元测试覆盖率和零 P1 缺陷。",
       "link": "https://openai.com/index/virgin-atlantic",
       "source": "OpenAI Blog",
-      "published": "2026-05-22T00:00:00.0000000Z"
+      "published": "2026-05-22T00:00:00.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "AdventHealth advances whole-person care with OpenAI",
@@ -103,7 +115,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "AdventHealth 正在使用 ChatGPT for Healthcare 来简化工作流程、减轻管理负担，并将更多时间用于患者护理。",
       "link": "https://openai.com/index/adventhealth",
       "source": "OpenAI Blog",
-      "published": "2026-05-21T12:00:00.0000000Z"
+      "published": "2026-05-21T12:00:00.0000000Z",
+      "category": "商业应用"
     },
     {
       "title": "Technology usually creates jobs for young, skilled workers. Will AI do the same?",
@@ -111,7 +124,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "在任何特定时间，技术对就业都有两个作用：它取代了传统工作，并创造了新的工作领域。机器取代了农民，但也让航空工程师得以存在。那么，如果科技创造了新的就业机会，那么谁会获得这些就业机会呢？他们的支付情况如何？新工作在成为任何工人都可以做的另一项常见任务之前，会保持多久的新鲜感？一项关于美国就业状况的新研究...",
       "link": "https://news.mit.edu/2026/technology-creates-jobs-young-skilled-workers-ai-0521",
       "source": "MIT News — AI",
-      "published": "2026-05-21T04:00:00.0000000Z"
+      "published": "2026-05-21T04:00:00.0000000Z",
+      "category": "学术研究"
     },
     {
       "title": "Building AI models that understand chemical principles",
@@ -119,7 +133,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "在所有可能的化合物中，估计 10 20 至 10 60 之间可能具有作为小分子药物的潜力。对于化学家来说，通过实验评估每种化合物都太耗时。因此，近年来，研究人员开始使用人工智能来帮助识别可以成为良好候选药物的化合物。",
       "link": "https://news.mit.edu/2026/building-ai-models-with-chemical-principles-connor-coley-0520",
       "source": "MIT News — AI",
-      "published": "2026-05-20T04:00:00.0000000Z"
+      "published": "2026-05-20T04:00:00.0000000Z",
+      "category": "学术研究"
     },
     {
       "title": "An OpenAI model has disproved a central conjecture in discrete geometry",
@@ -127,7 +142,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OpenAI 模型解决了 80 年历史的单位距离问题，反驳了离散几何中的一个重大猜想，标志着人工智能驱动数学的里程碑。",
       "link": "https://openai.com/index/model-disproves-discrete-geometry-conjecture",
       "source": "OpenAI Blog",
-      "published": "2026-05-20T00:00:00.0000000Z"
+      "published": "2026-05-20T00:00:00.0000000Z",
+      "category": "学术研究"
     },
     {
       "title": "The next phase of OpenAI’s Education for Countries",
@@ -135,7 +151,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OpenAI 推进国家教育，通过新的合作伙伴关系、教师培训和工具扩大人工智能在学校的采用，以改善全球学习成果。",
       "link": "https://openai.com/index/the-next-phase-of-education-for-countries",
       "source": "OpenAI Blog",
-      "published": "2026-05-20T00:00:00.0000000Z"
+      "published": "2026-05-20T00:00:00.0000000Z",
+      "category": "商业应用"
     },
     {
       "title": "How Ramp engineers accelerate code review with Codex",
@@ -143,7 +160,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "Ramp 工程师如何使用 Codex 和 GPT-5.5 来审查代码并发布改进，使他们能够在几分钟而不是几小时内获得实质性反馈。",
       "link": "https://openai.com/index/ramp",
       "source": "OpenAI Blog",
-      "published": "2026-05-20T00:00:00.0000000Z"
+      "published": "2026-05-20T00:00:00.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "Justin Solomon appointed associate dean of engineering education",
@@ -151,7 +169,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "麻省理工学院电气工程与计算机科学系 (EECS) 副教授贾斯汀·所罗门 (Justin Solomon) 已被任命为麻省理工学院工程学院工程教育副院长，自 7 月 1 日起生效。在这一新职位上，所罗门将专注于推进全校工程教育的创新。",
       "link": "https://news.mit.edu/2026/justin-solomon-appointed-associate-dean-engineering-education-0519",
       "source": "MIT News — AI",
-      "published": "2026-05-19T21:10:00.0000000Z"
+      "published": "2026-05-19T21:10:00.0000000Z",
+      "category": "商业应用"
     },
     {
       "title": "Introducing OpenAI for Singapore",
@@ -159,7 +178,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OpenAI for Singapore 启动了一项多年的人工智能合作伙伴关系，以扩大部署、培养本地人才，并通过人工智能支持企业和公共服务。",
       "link": "https://openai.com/index/introducing-openai-for-singapore",
       "source": "OpenAI Blog",
-      "published": "2026-05-19T20:30:00.0000000Z"
+      "published": "2026-05-19T20:30:00.0000000Z",
+      "category": "行业动态"
     },
     {
       "title": "OlmoEarth v1.1: A more efficient family of Earth observation models",
@@ -167,7 +187,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OlmoEarth v1.1：更高效的地球观测模型系列",
       "link": "https://huggingface.co/blog/allenai/olmoearth-v1-1",
       "source": "Hugging Face Blog",
-      "published": "2026-05-19T18:38:09.0000000Z"
+      "published": "2026-05-19T18:38:09.0000000Z",
+      "category": "开源项目"
     },
     {
       "title": "Advancing content provenance for a safer, more transparent AI ecosystem",
@@ -175,7 +196,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "OpenAI 通过内容凭证、SynthID 和验证工具推进 AI 内容来源，帮助人们识别和信任 AI 生成的媒体。",
       "link": "https://openai.com/index/advancing-content-provenance",
       "source": "OpenAI Blog",
-      "published": "2026-05-19T10:45:00.0000000Z"
+      "published": "2026-05-19T10:45:00.0000000Z",
+      "category": "大模型"
     },
     {
       "title": "Introducing the Ettin Reranker Family",
@@ -183,7 +205,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "Ettin Reranker 系列简介",
       "link": "https://huggingface.co/blog/ettin-reranker",
       "source": "Hugging Face Blog",
-      "published": "2026-05-19T00:00:00.0000000Z"
+      "published": "2026-05-19T00:00:00.0000000Z",
+      "category": "AI工具"
     },
     {
       "title": "PaddleOCR 3.5: Running OCR and Document Parsing Tasks with a Transformers Backend",
@@ -191,7 +214,8 @@ window.__AIGC_NEWS__ = {
       "summaryCn": "PaddleOCR 3.5：使用 Transformers 后端运行 OCR 和文档解析任务",
       "link": "https://huggingface.co/blog/PaddlePaddle/paddleocr-transformers",
       "source": "Hugging Face Blog",
-      "published": "2026-05-18T15:12:46.0000000Z"
+      "published": "2026-05-18T15:12:46.0000000Z",
+      "category": "大模型"
     }
   ]
 };
